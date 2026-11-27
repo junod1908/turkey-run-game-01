@@ -22,9 +22,12 @@ export function applyShot(g, name) {
     return;
   }
   if (name === 'play') {
-    // Stage 3, the kitchen. Turkey bursts out of the haystack at (4,4),
-    // right under the glowing oven, dashing up-right toward the gate; the
-    // farmer lunges behind it. Zoomed in so the chase reads at thumbnail size.
+    // Stage 3, the kitchen. Turkey mid-dash across the open kitchen floor
+    // just under the glowing ovens, dashing up-right toward the gate; the
+    // farmer chases from the open floor to the left (fully visible, not
+    // behind the wall), lantern cone touching the turkey, a carving knife
+    // mid-flight over open floor between them. Zoomed in so the chase
+    // reads at thumbnail size.
     g.loadStage(2);
     g.banner = '';
     g.bannerT = 0;
@@ -33,7 +36,7 @@ export function applyShot(g, name) {
     g.lives = 3;
     g.cornLeft = 2;
     g.detection = 1;
-    g.turkey.x = 4.5 * TILE;
+    g.turkey.x = 6.5 * TILE;
     g.turkey.y = 4.5 * TILE;
     g.turkey.angle = -0.9;
     g.turkey.dashTime = 0.12;
@@ -41,17 +44,17 @@ export function applyShot(g, name) {
     g.turkey.moving = true;
     const f = g.farmers[0];
     f.x = 2.5 * TILE;
-    f.y = 6.5 * TILE;
+    f.y = 4.5 * TILE;
     f.angle = Math.atan2(g.turkey.y - f.y, g.turkey.x - f.x);
     f.state = 'CHASE';
     f.lungeTimer = 0.35;
     f.lastSeen = { x: g.turkey.x, y: g.turkey.y };
-    // A carving knife mid-flight between farmer and turkey.
+    // A carving knife mid-flight between farmer and turkey, over open floor.
     g.knives.push({
-      x: 3.5 * TILE,
-      y: 5.5 * TILE,
+      x: 5.5 * TILE,
+      y: 4.5 * TILE,
       vx: 0, vy: 0,
-      angle: Math.atan2(g.turkey.y - 5.5 * TILE, g.turkey.x - 3.5 * TILE),
+      angle: Math.atan2(g.turkey.y - 4.5 * TILE, g.turkey.x - 5.5 * TILE),
       spin: 0.6,
       life: 1.6,
     });

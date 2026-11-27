@@ -98,17 +98,24 @@ export function parseLevel(letter) {
       if (ch === 'K') level.table.add(k);
       if (ch === 'G') level.gate.push({ tx, ty });
       if (ch === 'c') level.pickups.push({ tx, ty, taken: false });
-      if (ch === 'T') level.turkeyStart = { x: (tx + 0.5) * 40, y: (ty + 0.5) * 40 };
+      if (ch === 'T') {
+        level.turkeyStart = { x: (tx + 0.5) * 40, y: (ty + 0.5) * 40 };
+        level.spawnKey = k; // the turkey's start tile: never a burn tile
+      }
       if (ch === 'F' || ch === 'f') level.farmerStarts.push({ x: (tx + 0.5) * 40, y: (ty + 0.5) * 40 });
     }
   }
-  // Heat zone: every open tile touching an oven tile (8-neighbourhood).
+  // Heat zone: every open tile touching an oven tile (8-neighbourhood),
+  // except the turkey's spawn tile — a player must not lose a life for
+  // standing still while the stage banner is up (stage 3 spawn is diagonal
+  // to two ovens, so without this it burns on load).
   for (const k of level.oven) {
     const [tx, ty] = k.split(',').map(Number);
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {
         if (dx === 0 && dy === 0) continue;
         const nk = key(tx + dx, ty + dy);
+        if (nk === level.spawnKey) continue;
         if (!level.walls.has(nk) && !level.cover.has(nk)) level.heat.add(nk);
       }
     }
